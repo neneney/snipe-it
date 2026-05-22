@@ -227,12 +227,12 @@
 
                                 <!-- check point here -->
 
-                                @if (($asset->assigned_to == '') && ($asset->deleted_at==''))
+                                @if ($asset->deleted_at=='')
                                     
                                             <div class="col-md-12 hidden-print" style="padding-top: 5px;">
                                                     <span class="tooltip-wrapper"{!! (!$asset->model ? ' data-tooltip="true" title="'.trans('admin/hardware/general.model_invalid_fix').'"' : '') !!}>
-                                                        <a href="{{ route('hardware.borrow-form', $asset->id)  }}" class="btn btn-sm bg-maroon btn-social btn-block hidden-print{{ (!$asset->model ? ' disabled' : '') }}">
-                                                             <x-icon type="checkout" />
+                                                        <a href="{{ route('hardware.borrow-form', $asset->id)  }}" class="btn btn-sm bg-green   btn-social btn-block hidden-print{{ (!$asset->model ? ' disabled' : '') }}">
+                                                             <x-icon type="note" />
                                                             {{ trans('admin/hardware/general.borrow-form') }}
                                                     </a>
                                                     </span>

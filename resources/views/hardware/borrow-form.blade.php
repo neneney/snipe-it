@@ -8,10 +8,11 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: Arial, sans-serif;
-            font-size: 13px;
+            font-family: Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+            font-size: 11pt;
             color: #000;
-            background: #e8e8e8;
+            background: #fff;
+            padding: 0;
         }
 
         /* ── Toolbar (hidden on print) ── */
@@ -64,160 +65,168 @@
             background: #fff;
             width: 210mm;
             min-height: 297mm;
-            padding: 16mm 18mm 18mm;
+            padding: 14mm 16mm 16mm;
             box-shadow: 0 4px 24px rgba(0,0,0,.18);
         }
 
-        /* ── Company header ── */
+        /* ── Company header — centered logo + name ── */
         .co-header {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            border-bottom: 2.5px solid #111;
-            padding-bottom: 10px;
-            margin-bottom: 14px;
-            text-align: center;
+            gap: 12px;
+            margin-bottom: 2px;
         }
-        .co-header img { height: 50px; width: auto; }
-        .co-name { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
-        .co-form-title { font-size: 12.5px; font-weight: 700; letter-spacing: .5px; color: #333; margin-top: 2px; }
+        .co-header img {
+            height: 70px;
+            width: auto;
+        }
+        .co-header-text {
+            text-align: left;
+        }
+        .co-name {
+            font-family: Cambria, Georgia, serif;
+            font-size: 13pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
 
-        /* ── Info grid ── */
-        .info-grid {
+        /* ── Form title — centered below logo/name block ── */
+        .form-title {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: 3px 0;
+            margin: 4px 0 12px;
+        }
+
+        /* ── Info fields — label bold, underline spans full width ── */
+        .info-section {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 7px 32px;
+            gap: 6px 24px;
             margin-bottom: 14px;
-            font-size: 12.5px;
+            font-size: 11.5px;
         }
         .info-row {
             display: flex;
             align-items: flex-end;
-            gap: 6px;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
+            gap: 5px;
+            padding-bottom: 3px;
         }
         .info-label {
             font-weight: 700;
             white-space: nowrap;
-            min-width: 90px;
-            color: #000;
-            padding-bottom: 2px;
         }
         .info-value {
             flex: 1;
-            padding-bottom: 2px;
-            color: #111;
-            font-size: 12.5px;
-        }
-
-        /* ── Section label ── */
-        .section-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-            color: #333;
-            margin-bottom: 5px;
+            padding-bottom: 1px;
+            min-height: 14px;
+            border-bottom: 1px solid #000;
         }
 
         /* ── Equipment table ── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
         .eq-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12px;
-            margin-bottom: 6px;
+            font-size: 11px;
+            margin-bottom: 10px;
         }
-        .eq-table thead tr {
-            background: #2c3e50;
-            color: #fff;
-        }
+        .eq-table thead tr { background: #fff; }
         .eq-table th {
-            border: 1px solid #333;
-            padding: 6px 8px;
+            border: 1px solid #000;
+            padding: 5px 6px;
             text-align: center;
             font-weight: 700;
-            font-size: 11.5px;
+            font-size: 11px;
         }
         .eq-table th.left { text-align: left; }
         .eq-table td {
-            border: 1px solid #bbb;
-            padding: 5px 7px;
+            border: 1px solid #000;
+            padding: 5px 6px;
             vertical-align: middle;
+            height: 22px;
         }
         .eq-table td.center { text-align: center; }
-        .eq-table tbody tr:nth-child(even) td { background: #f7f7f7; }
-        .eq-table tbody tr:nth-child(even) td.num { background: #efefef; }
         .eq-table td.num {
             text-align: center;
-            color: #555;
-            background: #f9f9f9;
             font-size: 11px;
         }
-        .eq-table td.filled { background: #eaf6ee; }
 
         /* ── Acknowledgement ── */
         .ack {
-            font-size: 11.5px;
-            line-height: 1.7;
-            margin-top: 14px;
-            padding-top: 11px;
-            border-top: 1px solid #ccc;
-            color: #222;
+            font-size: 11px;
+            line-height: 1.65;
+            margin-bottom: 14px;
         }
 
         /* ── Signatures ── */
         .sig-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 16px;
-            font-size: 12px;
+            gap: 10px 30px;
+            margin-bottom: 18px;
+            font-size: 11.5px;
         }
         .sig-block {}
+        .sig-label { font-weight: 700; margin-bottom: 2px; }
         .sig-line {
-            border-bottom: 1px solid #555;
-            height: 28px;
-            margin-bottom: 6px;
+            border-bottom: 1px solid #000;
+            height: 26px;
+            margin-bottom: 4px;
         }
-        .sig-label { font-weight: 700; margin-bottom: 4px; }
-        .sig-date { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+        .sig-date {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+        }
+        .sig-date-label { font-weight: 700; white-space: nowrap; }
         .sig-date-line {
             flex: 1;
-            border-bottom: 1px solid #555;
+            border-bottom: 1px solid #000;
             height: 18px;
         }
 
         /* ── Return info ── */
         .return-section {
-            margin-top: 18px;
-            padding-top: 10px;
-            border-top: 2px dashed #aaa;
-            font-size: 11.5px;
+            padding-top: 8px;
+            font-size: 11px;
         }
         .return-header {
             font-style: italic;
-            color: #555;
-            margin-bottom: 10px;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 10.5px;
         }
-        .return-header strong { color: #222; font-style: normal; }
+        .return-header strong { font-style: normal; color: #000; font-weight: 700; }
         .return-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 7px 30px;
         }
         .return-row {
             display: flex;
             align-items: flex-end;
-            gap: 6px;
-            border-bottom: 1px solid #555;
+            gap: 5px;
             padding-bottom: 2px;
         }
-        .return-row .rl { font-weight: 700; white-space: nowrap; padding-bottom: 2px; }
+        .return-label { font-weight: 700; white-space: nowrap; }
 
         /* ── Form ref ── */
-        .form-ref { font-size: 10px; color: #aaa; margin-top: 14px; }
+        .form-ref {
+            font-size: 9.5px;
+            color: #444;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
 
         /* ── PRINT ── */
         @media print {
@@ -237,66 +246,59 @@
 <body>
 
 {{-- ── Toolbar ── --}}
-<div class="toolbar no-print">
+<div class="toolbar">
     <div class="toolbar-left">
-        <a href="{{ url()->previous() }}">
-            &#8592; Back to Asset
-        </a>
+        <a href="{{ url()->previous() }}">&#8592; Back to Asset</a>
         <h1>ICT Equipment Borrowers Form &mdash; {{ $asset->asset_tag }}</h1>
     </div>
-    <button class="btn-print" onclick="window.print()">
-        &#128438; Print / Save as PDF
-    </button>
+    <button class="btn-print" onclick="window.print()">&#128438; Print / Save as PDF</button>
 </div>
 
 {{-- ── Paper ── --}}
 <div class="paper-wrap">
 <div class="paper">
 
-    {{-- Company Header --}}
+    {{-- Company Header: logo + name centered --}}
     <div class="co-header">
-        <div>
+        @if ($snipeSettings->logo_print_assets == '1' && $snipeSettings->logo != '')
+            <img src="{{ config('app.url') }}/uploads/{{ $snipeSettings->logo }}" alt="Logo">
+        @elseif ($snipeSettings->logo != '')
+            <img src="{{ config('app.url') }}/uploads/{{ $snipeSettings->logo }}" alt="Logo">
+        @endif
+        <div class="co-header-text">
             <div class="co-name">Ahnex Builders &amp; Ready Mix Corporation</div>
-            <div class="co-form-title">ICT Equipment Borrowers Form</div>
         </div>
     </div>
 
+    {{-- Form Title (separate, full-width centered) --}}
+    <div class="form-title">ICT Equipment Borrowers Form</div>
+
     {{-- Borrower Info --}}
-    <div class="info-grid">
+    <div class="info-section">
 
         <div class="info-row">
             <span class="info-label">Name</span>
-            <span class="info-value">
-                {{ ($asset->assignedTo) ? $asset->assignedTo->present()->fullName() : '' }}
-            </span>
+            <span class="info-value">{{ ($asset->assignedTo) ? $asset->assignedTo->present()->fullName() : '' }}</span>
         </div>
 
         <div class="info-row">
             <span class="info-label">Email</span>
-            <span class="info-value">
-                {{ ($asset->assignedTo && $asset->assignedTo->email) ? $asset->assignedTo->email : '' }}
-            </span>
+            <span class="info-value">{{ ($asset->assignedTo && $asset->assignedTo->email) ? $asset->assignedTo->email : '' }}</span>
         </div>
 
         <div class="info-row">
             <span class="info-label">Department</span>
-            <span class="info-value">
-                {{ ($asset->assignedTo && $asset->assignedTo->department) ? $asset->assignedTo->department->name : '' }}
-            </span>
+            <span class="info-value">{{ ($asset->assignedTo && $asset->assignedTo->department) ? $asset->assignedTo->department->name : '' }}</span>
         </div>
 
         <div class="info-row">
             <span class="info-label">Contact</span>
-            <span class="info-value">
-                {{ ($asset->assignedTo && $asset->assignedTo->phone) ? $asset->assignedTo->phone : '' }}
-            </span>
+            <span class="info-value">{{ ($asset->assignedTo && $asset->assignedTo->phone) ? $asset->assignedTo->phone : '' }}</span>
         </div>
 
         <div class="info-row">
             <span class="info-label">Position</span>
-            <span class="info-value">
-                {{ ($asset->assignedTo && $asset->assignedTo->jobtitle) ? $asset->assignedTo->jobtitle : '' }}
-            </span>
+            <span class="info-value">{{ ($asset->assignedTo && $asset->assignedTo->jobtitle) ? $asset->assignedTo->jobtitle : '' }}</span>
         </div>
 
         <div class="info-row">
@@ -304,13 +306,12 @@
             <span class="info-value">{{ \Carbon\Carbon::now()->format('m/d/Y') }}</span>
         </div>
 
-        <div></div>{{-- spacer --}}
+        {{-- spacer to push Date of Return to right column --}}
+        <div></div>
 
         <div class="info-row">
             <span class="info-label">Date of Return</span>
-            <span class="info-value">
-                {{ $asset->expected_checkin ? \Carbon\Carbon::parse($asset->expected_checkin)->format('m/d/Y') : '' }}
-            </span>
+            <span class="info-value">{{ $asset->expected_checkin ? \Carbon\Carbon::parse($asset->expected_checkin)->format('m/d/Y') : '' }}</span>
         </div>
 
     </div>
@@ -320,34 +321,32 @@
     <table class="eq-table">
         <thead>
             <tr>
-                <th style="width:48px;">Item No.</th>
+                <th style="width:44px;">Item No.</th>
                 <th class="left">Description</th>
-                <th style="width:135px;">Serial / Asset #</th>
-                <th style="width:68px;">Quantity</th>
-                <th style="width:95px;">Condition</th>
+                <th style="width:120px;">Serial / Asset #</th>
+                <th style="width:60px;">Quantity</th>
+                <th style="width:80px;">Condition</th>
                 <th class="left">Purpose / Remarks</th>
             </tr>
         </thead>
         <tbody>
 
-            {{-- ── Row 1: current asset (auto-populated) ── --}}
+            {{-- Row 1: auto-populated from asset --}}
             <tr>
                 <td class="num">1</td>
-                <td class="filled">
+                <td>
                     {{ ($asset->model) ? $asset->model->name : ($asset->name ?? '—') }}
                     @if($asset->name && $asset->model && $asset->name !== $asset->model->name)
-                        <br><small style="color:#555; font-size:10.5px;">{{ $asset->name }}</small>
+                        <br><small style="color:#555; font-size:10px;">{{ $asset->name }}</small>
                     @endif
                 </td>
-                <td class="center filled">
-                    {{ $asset->serial ?? $asset->asset_tag ?? '—' }}
-                </td>
-                <td class="center filled">1</td>
-                <td class="center filled">Good</td>
-                <td class="filled"></td>
+                <td class="center">{{ $asset->serial ?? $asset->asset_tag ?? '—' }}</td>
+                <td class="center">1</td>
+                <td class="center">Good</td>
+                <td></td>
             </tr>
 
-            {{-- ── Rows 2–5: blank ── --}}
+            {{-- Rows 2–5: blank --}}
             @for ($i = 2; $i <= 5; $i++)
             <tr>
                 <td class="num">{{ $i }}</td>
@@ -372,10 +371,10 @@
     {{-- Signatures --}}
     <div class="sig-grid">
         <div class="sig-block">
-            <div class="sig-label">Barrower Signature:</div>
+            <div class="sig-label">Borrower Signature:</div>
             <div class="sig-line"></div>
             <div class="sig-date">
-                <span style="font-weight:700;">Date:</span>
+                <span class="sig-date-label">Date:</span>
                 <div class="sig-date-line"></div>
             </div>
         </div>
@@ -383,7 +382,7 @@
             <div class="sig-label">ICT Personnel-In-Charge:</div>
             <div class="sig-line"></div>
             <div class="sig-date">
-                <span style="font-weight:700;">Date:</span>
+                <span class="sig-date-label">Date:</span>
                 <div class="sig-date-line"></div>
             </div>
         </div>
@@ -393,27 +392,31 @@
     <div class="return-section">
         <div class="return-header">
             <strong>Return Information</strong>
-            &nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;
+            &nbsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
             &nbsp;<em>complete upon return of the device</em>
         </div>
         <div class="return-grid">
             <div class="return-row">
-                <span class="rl">Returned Date &amp; Time</span>
-                <div style="flex:1; border-bottom:1px solid #555; height:18px;"></div>
+                <span class="return-label">Returned Date &amp; Time</span>
+                <div style="flex:1; border-bottom:1px solid #000; height:16px;"></div>
             </div>
             <div class="return-row">
-                <span class="rl">ICT Personnel-In-Charge:</span>
-                <div style="flex:1; border-bottom:1px solid #555; height:18px;"></div>
+                <span class="return-label">ICT Personnel-In-Charge:</span>
+                <div style="flex:1; border-bottom:1px solid #000; height:16px;"></div>
             </div>
             <div></div>
             <div class="return-row">
-                <span class="rl">Received Date &amp; Time</span>
-                <div style="flex:1; border-bottom:1px solid #555; height:18px;"></div>
+                <span class="return-label">Received Date &amp; Time</span>
+                <div style="flex:1; border-bottom:1px solid #000; height:16px;"></div>
             </div>
         </div>
     </div>
 
-    <div class="form-ref">F-EFM-047 &nbsp;&nbsp; Rev 1 &nbsp;&nbsp; 23/03/26</div>
+    {{-- Form Reference --}}
+    <div class="form-ref">
+        <strong>F-EFM-047</strong><br>
+        Rev 1 &nbsp;&nbsp; 23/03/26
+    </div>
 
 </div>{{-- /.paper --}}
 </div>{{-- /.paper-wrap --}}
