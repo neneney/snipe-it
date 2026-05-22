@@ -41,7 +41,11 @@ Route::group(['middleware' => 'auth'], function () {
     Route::resource('companies', CompaniesController::class, [
         'parameters' => ['company' => 'company_id'],
     ]);
-
+    // check point
+    Route::get('hardware/{assetId}/borrow-form', [
+    'as'   => 'hardware.borrow-form',
+    'uses' => 'AssetsController@borrowForm',
+    ]);
     /*
     * Categories
     */

@@ -225,7 +225,21 @@
                                         </div>
                                     @endcan
 
+                                <!-- check point here -->
 
+                                @if (($asset->assigned_to == '') && ($asset->deleted_at==''))
+                                    
+                                            <div class="col-md-12 hidden-print" style="padding-top: 5px;">
+                                                    <span class="tooltip-wrapper"{!! (!$asset->model ? ' data-tooltip="true" title="'.trans('admin/hardware/general.model_invalid_fix').'"' : '') !!}>
+                                                        <a href="{{ route('hardware.borrow-form', $asset->id)  }}" class="btn btn-sm bg-maroon btn-social btn-block hidden-print{{ (!$asset->model ? ' disabled' : '') }}">
+                                                             <x-icon type="checkout" />
+                                                            {{ trans('admin/hardware/general.borrow-form') }}
+                                                    </a>
+                                                    </span>
+                                            </div>
+                                    
+                                @endif
+                            
                                 @if (($asset->assetstatus) && ($asset->assetstatus->deployable=='1'))
                                     @if (($asset->assigned_to != '') && ($asset->deleted_at==''))
                                         @can('checkin', $asset)
@@ -1217,7 +1231,6 @@
                             <!-- checked out assets table -->
                             <div class="row{{($asset->components->count() > 0 ) ? '' : ' hidden-print'}}">
                                 <div class="col-md-12">
-
                                         <table class="table table-striped">
                                             <thead>
                                             <th>{{ trans('general.name') }}</th>
@@ -1384,7 +1397,6 @@
                             </div>
                         </div> <!-- /.row -->
                     </div> <!-- /.tab-pane history -->
-
 
                     <div class="tab-pane fade" id="history">
                             <!-- checked out assets table -->
