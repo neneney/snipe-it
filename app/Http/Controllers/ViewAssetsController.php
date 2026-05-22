@@ -47,11 +47,22 @@ class ViewAssetsController extends Controller
         }
         return array_unique($fieldArray);
     }
-    public function borrowForm($assetId)
-{
-    $asset = Asset::findOrFail($assetId);
+    // In ViewAssetsController.php
+    public function borrowForm($assetId)    
+    {
+    $asset = Asset::with([
+        'model',
+        'model.manufacturer',
+        'model.category',
+        'assetstatus',
+        'assignedTo',
+        'assignedTo.department',
+        'location',
+        'defaultLoc',
+    ])->findOrFail($assetId);
+
     return view('hardware.borrow-form', compact('asset'));
-}
+    }
 
     /**
      * Get list of users viewable by the current user.
