@@ -75,10 +75,10 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            margin-bottom: 2px;
+            max-height: 40px
         }
         .co-header img {
-            height: 70px;
+            height: 80px;
             width: auto;
         }
         .co-header-text {
@@ -101,6 +101,7 @@
             letter-spacing: .5px;
             padding: 3px 0;
             margin: 4px 0 12px;
+            height: 50px
         }
 
         /* ── Info fields — label bold, underline spans full width ── */
@@ -393,7 +394,7 @@
         <div class="return-header">
             <strong>Return Information</strong>
             &nbsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
-            &nbsp;<em>complete upon return of the device</em>
+            &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&nbsp;<em>complete upon return of the device</em>
         </div>
         <div class="return-grid">
             <div class="return-row">
